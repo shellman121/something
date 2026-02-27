@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git 命令速查清单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            color: #a0aec0;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            color: #2d3748;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 600;
+        }
+        
+        .command-block {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .command-block code {
+            font-family: "Fira Code", "Consolas", "Monaco", monospace;
+            font-size: 0.95em;
+            color: #2d3748;
+        }
+        
+        .command-block .cmd {
+            color: #e53e3e;
+            font-weight: 600;
+        }
+        
+        .command-block .comment {
+            color: #718096;
+            margin-left: 15px;
+        }
+        
+        .quick-ref {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .quick-ref h2 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .quick-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .quick-table td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .quick-table td:first-child {
+            font-weight: 600;
+            width: 120px;
+        }
+        
+        .quick-table code {
+            background: rgba(255,255,255,0.2);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .warning {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning code {
+            color: #e53e3e;
+            font-weight: 600;
+        }
+        
+        .tip {
+            background: #f0fff4;
+            border-left: 4px solid #38a169;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .footer {
+            background: #f7fafc;
+            padding: 20px 40px;
+            text-align: center;
+            color: #718096;
+            font-size: 0.9em;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        @media (max-width: 600px) {
+            .header {
+                padding: 25px;
+            }
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Git 命令速查清单</h1>
+            <p class="subtitle">常用命令一览，随查随用</p>
+        </div>
+        
+        <div class="content">
+            <!-- 快速参考 -->
+            <div class="quick-ref">
+                <h2>⚡ 核心速查</h2>
+                <table class="quick-table">
+                    <tr>
+                        <td>开始</td>
+                        <td><code>git init</code> / <code>git clone &lt;url&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>日常提交</td>
+                        <td><code>git add .</code> → <code>git commit -m "msg"</code> → <code>git push</code></td>
+                    </tr>
+                    <tr>
+                        <td>分支切换</td>
+                        <td><code>git switch -c &lt;分支名&gt;</code> / <code>git switch &lt;分支名&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>查看状态</td>
+                        <td><code>git status -s</code> / <code>git log --oneline</code></td>
+                    </tr>
+                    <tr>
+                        <td>撤销改动</td>
+                        <td><code>git restore &lt;file&gt;</code> / <code>git restore --staged &lt;file&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>安全回退</td>
+                        <td><code>git revert &lt;commit&gt;</code>（别用 reset --hard）</td>
+                    </tr>
+                    <tr>
+                        <td>临时保存</td>
+                        <td><code>git stash</code> / <code>git stash pop</code></td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- 仓库初始化与克隆 -->
+            <div class="section">
+                <h2 class="section-title">📦 仓库初始化与克隆</h2>
+                <div class="command-block">
+                    <code><span class="cmd">git init</span></code>
+                    <span class="comment"># 新建仓库</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git clone &lt;url&gt;</span></code>
+                    <span class="comment"># 克隆到当前目录下的同名文件夹</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git clone &lt;url&gt; &lt;folder-name&gt;</span></code>
+                    <span class="comment"># 克隆到指定文件夹</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git clone --depth 1 &lt;url&gt;</span></code>
+                    <span class="comment"># 浅克隆（仅最新提交）</span>
+                </div>
+            </div>
+            
+            <!-- 日常开发流程 -->
+            <div class="section">
+                <h2 class="section-title">📝 日常开发流程</h2>
+                <div class="command-block">
+                    <code><span class="cmd">git status</span></code>
+                    <span class="comment"># 完整状态</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git status -s</span></code>
+                    <span class="comment"># 简洁模式</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git add &lt;file&gt;</span></code>
+                    <span class="comment"># 添加指定文件</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git add .</span></code>
+                    <span class="comment"># 添加所有改动（不包括删除）</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git add -A</span></code>
+                    <span class="comment"># 添加所有改动（包括删除）</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git add -p</span></code>
+                    <span class="comment"># 交互式选择区块</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git commit -m "message"</span></code>
+                    <span class="comment"># 提交</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git commit -am "message"</span></code>
+                    <span class="comment"># 添加并提交（仅对已跟踪文件）</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git commit --amend</span></code>
+                    <span class="comment"># 修改最后一次提交</span>
+                </div>
+            </div>
+            
+            <!-- 查看与对比 -->
+            <div class="section">
+                <h2 class="section-title">👁️ 查看与对比</h2>
+                <div class="command-block">
+                    <code><span class="cmd">git log</span></code>
+                    <span class="comment"># 完整日志</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git log --oneline</span></code>
+                    <span class="comment"># 单行显示</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git log --oneline --graph</span></code>
+                    <span class="comment"># 图形化分支图</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git log --all --graph --oneline</span></code>
+                    <span class="comment"># 查看所有分支</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git diff</span></code>
+                    <span class="comment"># 工作区 vs 暂存区</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git diff --cached</span></code>
+                    <span class="comment"># 暂存区 vs 最新提交</span>
+                </div>
+            </div>
+            
+            <!-- 分支操作 -->
+            <div class="section">
+                <h2 class="section-title">🌿 分支操作</h2>
+                <div class="command-block">
+                    <code><span class="cmd">git branch</span></code>
+                    <span class="comment"># 本地分支</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git branch -a</span></code>
+                    <span class="comment"># 所有分支（含远程）</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git switch &lt;branch&gt;</span></code>
+                    <span class="comment"># 切换分支（新语法）</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git switch -c &lt;name&gt;</span></code>
+                    <span class="comment"># 创建并切换（新语法）</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git merge &lt;branch&gt;</span></code>
+                    <span class="comment"># 合并指定分支到当前分支</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git branch -d &lt;name&gt;</span></code>
+                    <span class="comment"># 删除已合并分支</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git branch -D &lt;name&gt;</span></code>
+                    <span class="comment"># 强制删除分支</span>
+                </div>
+            </div>
+            
+            <!-- 远程仓库 -->
+            <div class="section">
+                <h2 class="section-title">🌐 远程仓库</h2>
+                <div class="command-block">
+                    <code><span class="cmd">git remote -v</span></code>
+                    <span class="comment"># 查看远程地址</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git push origin &lt;branch&gt;</span></code>
+                    <span class="comment"># 推送到远程分支</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git push -u origin &lt;branch&gt;</span></code>
+                    <span class="comment"># 首次推送并关联</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git pull</span></code>
+                    <span class="comment"># 拉取并合并</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git fetch</span></code>
+                    <span class="comment"># 仅下载不合并</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git push --force-with-lease</span></code>
+                    <span class="comment"># 安全强制推送</span>
+                </div>
+            </div>
+            
+            <!-- 撤销与回退 -->
+            <div class="section">
+                <h2 class="section-title">↩️ 撤销与回退</h2>
+                <div class="command-block">
+                    <code><span class="cmd">git restore &lt;file&gt;</span></code>
+                    <span class="comment"># 新语法：恢复文件</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git restore --staged &lt;file&gt;</span></code>
+                    <span class="comment"># 新语法：取消暂存</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git reset --soft HEAD~1</span></code>
+                    <span class="comment"># 撤销提交，保留改动到暂存区</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git reset --mixed HEAD~1</span></code>
+                    <span class="comment"># 撤销提交，保留改动到工作区</span>
+                </div>
+                <div class="warning">
+                    <code>git reset --hard HEAD~1</code> 完全丢弃改动，危险！
+                </div>
+                <div class="tip">
+                    <code>git revert &lt;commit&gt;</code> 创建反向提交，安全回退推荐用这个
+                </div>
+            </div>
+            
+            <!-- 储藏与清理 -->
+            <div class="section">
+                <h2 class="section-title">📦 储藏与清理</h2>
+                <div class="command-block">
+                    <code><span class="cmd">git stash</span></code>
+                    <span class="comment"># 储藏当前改动</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git stash push -m "msg"</span></code>
+                    <span class="comment"># 带备注储藏</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git stash list</span></code>
+                    <span class="comment"># 查看储藏列表</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git stash pop</span></code>
+                    <span class="comment"># 恢复并删除</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git stash apply</span></code>
+                    <span class="comment"># 恢复不删除</span>
+                </div>
+            </div>
+            
+            <!-- 标签管理 -->
+            <div class="section">
+                <h2 class="section-title">🏷️ 标签管理</h2>
+                <div class="command-block">
+                    <code><span class="cmd">git tag</span></code>
+                    <span class="comment"># 列出标签</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git tag &lt;name&gt;</span></code>
+                    <span class="comment"># 创建轻量标签</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git tag -a &lt;name&gt; -m "msg"</span></code>
+                    <span class="comment"># 创建附注标签</span>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git push origin --tags</span></code>
+                    <span class="comment"># 推送所有标签</span>
+                </div>
+            </div>
+            
+            <!-- 常用别名配置 -->
+            <div class="section">
+                <h2 class="section-title">⚙️ 常用别名配置（可选）</h2>
+                <div class="command-block">
+                    <code><span class="cmd">git config --global alias.co checkout</span></code>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git config --global alias.br branch</span></code>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git config --global alias.ci commit</span></code>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git config --global alias.st status</span></code>
+                </div>
+                <div class="command-block">
+                    <code><span class="cmd">git config --global alias.lg "log --oneline --graph --decorate"</span></code>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>生成时间：2025-02-27 | 推荐：用 <code>git switch</code> 和 <code>git restore</code> 替代旧语法，语义更清晰</p>
+        </div>
+    </div>
+</body>
+</html>
